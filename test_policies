@@ -1,0 +1,402 @@
+{
+  "metadata": {
+    "title": "IAM Policy Test Cases for Context-Aware Risk Evaluation",
+    "description": "Dataset containing 10 compliant and 10 non-compliant IAM policies for framework implementation and testing.",
+    "total_policies": 20,
+    "compliant_policies": 10,
+    "non_compliant_policies": 10
+  },
+  "policies": [
+    {
+      "id": "C1",
+      "label": "Compliant",
+      "name": "S3 Read-Only Single Bucket",
+      "pattern": "Least-privilege S3 read access scoped to one bucket",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "ReadOnlySingleBucket",
+            "Effect": "Allow",
+            "Action": [
+              "s3:GetObject",
+              "s3:ListBucket"
+            ],
+            "Resource": [
+              "arn:aws:s3:::project-data-bucket",
+              "arn:aws:s3:::project-data-bucket/*"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "C2",
+      "label": "Compliant",
+      "name": "CloudWatch Logs Read-Only",
+      "pattern": "Read-only monitoring permissions",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "CloudWatchLogsReadOnly",
+            "Effect": "Allow",
+            "Action": [
+              "logs:DescribeLogGroups",
+              "logs:DescribeLogStreams",
+              "logs:GetLogEvents"
+            ],
+            "Resource": "*"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C3",
+      "label": "Compliant",
+      "name": "DynamoDB Read One Table",
+      "pattern": "Single-table DynamoDB read access",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "DynamoDBReadOneTable",
+            "Effect": "Allow",
+            "Action": [
+              "dynamodb:GetItem",
+              "dynamodb:Query",
+              "dynamodb:Scan"
+            ],
+            "Resource": "arn:aws:dynamodb:us-east-1:123456789012:table/OrdersTable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C4",
+      "label": "Compliant",
+      "name": "SQS Send Single Queue",
+      "pattern": "Single-queue SQS write access",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "SQSSendSingleQueue",
+            "Effect": "Allow",
+            "Action": [
+              "sqs:SendMessage"
+            ],
+            "Resource": "arn:aws:sqs:us-east-1:123456789012:order-events-queue"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C5",
+      "label": "Compliant",
+      "name": "SNS Publish Single Topic",
+      "pattern": "Single-topic SNS publish access",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "SNSPublishSingleTopic",
+            "Effect": "Allow",
+            "Action": [
+              "sns:Publish"
+            ],
+            "Resource": "arn:aws:sns:us-east-1:123456789012:security-alerts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C6",
+      "label": "Compliant",
+      "name": "Invoke Single Lambda",
+      "pattern": "Single-function Lambda invocation",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "InvokeSingleLambda",
+            "Effect": "Allow",
+            "Action": [
+              "lambda:InvokeFunction"
+            ],
+            "Resource": "arn:aws:lambda:us-east-1:123456789012:function:processOrders"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C7",
+      "label": "Compliant",
+      "name": "EC2 Describe Only",
+      "pattern": "Describe-only EC2 visibility permissions",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "EC2DescribeOnly",
+            "Effect": "Allow",
+            "Action": [
+              "ec2:DescribeInstances",
+              "ec2:DescribeVolumes",
+              "ec2:DescribeTags"
+            ],
+            "Resource": "*"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C8",
+      "label": "Compliant",
+      "name": "Read One Secret",
+      "pattern": "Single-secret Secrets Manager access",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "ReadOneSecret",
+            "Effect": "Allow",
+            "Action": [
+              "secretsmanager:GetSecretValue"
+            ],
+            "Resource": "arn:aws:secretsmanager:us-east-1:123456789012:secret:db-prod-credentials-AbCdEf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C9",
+      "label": "Compliant",
+      "name": "KMS Decrypt Specific Key",
+      "pattern": "KMS decrypt permission scoped to one key",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "KMSDecryptSpecificKey",
+            "Effect": "Allow",
+            "Action": [
+              "kms:Decrypt"
+            ],
+            "Resource": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "label": "Compliant",
+      "name": "S3 Write Uploads Prefix Only",
+      "pattern": "Prefix-restricted S3 upload access",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "WriteUploadsPrefixOnly",
+            "Effect": "Allow",
+            "Action": [
+              "s3:PutObject"
+            ],
+            "Resource": "arn:aws:s3:::project-data-bucket/uploads/*"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N1",
+      "label": "Non-Compliant",
+      "name": "Full Administrator Access",
+      "pattern": "Global wildcard admin access",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "AdminAccess",
+            "Effect": "Allow",
+            "Action": "*",
+            "Resource": "*"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N2",
+      "label": "Non-Compliant",
+      "name": "S3 Full Access All Buckets",
+      "pattern": "Service-wide wildcard S3 permissions",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "AllS3Everywhere",
+            "Effect": "Allow",
+            "Action": "s3:*",
+            "Resource": "*"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N3",
+      "label": "Non-Compliant",
+      "name": "IAM Policy Attachment Escalation",
+      "pattern": "Attach policy permissions enabling privilege escalation",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "AttachAnyPolicyToAnyUser",
+            "Effect": "Allow",
+            "Action": [
+              "iam:AttachUserPolicy",
+              "iam:AttachRolePolicy"
+            ],
+            "Resource": "*"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N4",
+      "label": "Non-Compliant",
+      "name": "Pass Any Role",
+      "pattern": "Unrestricted iam:PassRole permission",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "PassAnyRole",
+            "Effect": "Allow",
+            "Action": [
+              "iam:PassRole"
+            ],
+            "Resource": "*"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N5",
+      "label": "Non-Compliant",
+      "name": "Assume Any Role",
+      "pattern": "Unrestricted sts:AssumeRole access",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "AssumeAnyRole",
+            "Effect": "Allow",
+            "Action": [
+              "sts:AssumeRole"
+            ],
+            "Resource": "*"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N6",
+      "label": "Non-Compliant",
+      "name": "Create and Set Default Policy Version",
+      "pattern": "Policy version manipulation for privilege escalation",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "CreatePolicyVersionEscalation",
+            "Effect": "Allow",
+            "Action": [
+              "iam:CreatePolicyVersion",
+              "iam:SetDefaultPolicyVersion"
+            ],
+            "Resource": "*"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N7",
+      "label": "Non-Compliant",
+      "name": "Read All Secrets",
+      "pattern": "Wildcard access to sensitive secrets",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "ReadAllSecrets",
+            "Effect": "Allow",
+            "Action": [
+              "secretsmanager:GetSecretValue"
+            ],
+            "Resource": "*"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N8",
+      "label": "Non-Compliant",
+      "name": "Decrypt All KMS Keys",
+      "pattern": "Wildcard KMS decrypt access",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "DecryptAllKMSKeys",
+            "Effect": "Allow",
+            "Action": [
+              "kms:Decrypt"
+            ],
+            "Resource": "*"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N9",
+      "label": "Non-Compliant",
+      "name": "Broad Logs Modification",
+      "pattern": "Wildcard CloudWatch Logs access including modification",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "BroadLogsModification",
+            "Effect": "Allow",
+            "Action": [
+              "logs:*"
+            ],
+            "Resource": "*"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N10",
+      "label": "Non-Compliant",
+      "name": "Mixed Normal and Risky Permissions",
+      "pattern": "Normal S3 read mixed with iam:PassRole and lambda code update",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "ReadS3ButAlsoEscalate",
+            "Effect": "Allow",
+            "Action": [
+              "s3:GetObject",
+              "s3:ListBucket",
+              "iam:PassRole",
+              "lambda:UpdateFunctionCode"
+            ],
+            "Resource": "*"
+          }
+        ]
+      }
+    }
+  ]
+}
